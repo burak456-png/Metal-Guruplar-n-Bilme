@@ -26,8 +26,9 @@ body {
   color: var(--text-light);
   padding: 20px;
   display: flex;
+  flex-direction: column; /* Dikey hizalama için */
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start; /* Üstten başlaması için */
   min-height: 100vh;
   margin: 0;
 }
@@ -40,104 +41,55 @@ body {
   width: 100%;
   max-width: 550px;
   border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 30px; /* Alttaki leaderboard'dan ayırmak için */
 }
 
-h1 {
-  color: var(--primary-color);
-  font-size: 2.5rem;
-  margin-bottom: 10px;
-  text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
-}
-h2 {
-  color: #a5b4fc;
-  margin-bottom: 25px;
-}
+h1 { color: var(--primary-color); font-size: 2.5rem; margin-bottom: 10px; text-shadow: 0 0 10px rgba(139, 92, 246, 0.5); }
+h2 { color: #a5b4fc; margin-bottom: 25px; }
 
-#quizArea, #result, #difficultySelection {
-  display: none; /* JS ile kontrol edilecek */
-}
+#quizArea, #result, #difficultySelection { display: none; }
 
-img {
-  max-width: 100%;
-  height: 250px;
-  object-fit: contain;
-  margin-bottom: 20px;
-  border-radius: 8px;
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-img:hover {
-  transform: scale(1.03);
-  box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
-}
+img { max-width: 100%; height: 250px; object-fit: contain; margin-bottom: 20px; border-radius: 8px; transition: transform 0.3s, box-shadow 0.3s; }
+img:hover { transform: scale(1.03); box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3); }
 
-/* Tüm Butonlar İçin Genel Stil */
-button {
-  background: var(--primary-color);
-  color: #fff;
-  border: none;
-  padding: 12px 24px;
-  margin: 6px;
-  font-size: 1rem;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
-  font-weight: bold;
-  font-family: 'Montserrat', sans-serif;
-}
-button:hover {
-  background: var(--primary-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-}
-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-  transform: none;
-  box-shadow: none;
-}
+button { background: var(--primary-color); color: #fff; border: none; padding: 12px 24px; margin: 6px; font-size: 1rem; border-radius: 8px; cursor: pointer; transition: all 0.2s ease-in-out; font-weight: bold; font-family: 'Montserrat', sans-serif; }
+button:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); }
+button:disabled { cursor: not-allowed; opacity: 0.6; transform: none; box-shadow: none; }
 
-/* Zorluk Seçim Butonları */
-#difficultySelection button {
-  display: block;
-  width: 100%;
-  margin: 10px auto;
-  padding: 15px;
-  font-size: 1.1rem;
-}
+#difficultySelection button { display: block; width: 100%; margin: 10px auto; padding: 15px; font-size: 1.1rem; }
 
-/* Cevap Butonları Özel */
-button.correct {
-  background: var(--success-color) !important;
-  transform: scale(1.05) !important;
-}
-button.wrong {
-  background: var(--danger-color) !important;
-}
+button.correct { background: var(--success-color) !important; transform: scale(1.05) !important; }
+button.wrong { background: var(--danger-color) !important; }
 
-/* Progress Bar */
 #progress { width: 90%; max-width: 350px; height: 12px; background: #374151; margin: 20px auto; border-radius: 6px; overflow: hidden;}
 #progressBar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--primary-dark), var(--primary-color)); border-radius: 6px; transition: width 0.5s ease-in-out; }
 
-/* Zamanlayıcı */
 #timer { font-size: 1.8rem; font-weight: bold; color: var(--warning-color); margin-bottom: 15px; }
 
-/* Sonuç Ekranı */
 #result p { margin: 10px 0; font-size: 1.2rem; }
-#result .highlight {
-  color: var(--warning-color);
-  font-weight: bold;
-  font-size: 1.4rem;
-}
+#result .highlight { color: var(--warning-color); font-weight: bold; font-size: 1.4rem; }
 
-/* Animasyonlar */
-.fade-in { animation: fadeIn 0.6s ease-in-out; }
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+/* --- LEADERBOARD STİLLERİ --- */
+#leaderboard-container {
+  background-color: var(--card-bg);
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 550px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
-.shake { animation: shake 0.5s; }
-@keyframes shake {
-  10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 40%, 60% { transform: translate3d(4px, 0, 0); }
+#leaderboard-list p {
+  padding: 8px;
+  border-bottom: 1px solid #374151;
+  text-align: left;
+  font-size: 1.1rem;
+}
+#leaderboard-list p:last-child {
+  border-bottom: none;
+}
+#leaderboard-list strong {
+  color: var(--primary-color);
 }
 </style>
 </head>
@@ -145,12 +97,12 @@ button.wrong {
 
 <div class="container">
   <h1>Metal Grup Quiz</h1>
-
+  
   <div id="difficultySelection" style="display:block;" class="fade-in">
     <h2>Seviyeni Seç, Metalhead!</h2>
     <button onclick="startQuiz('easy')">Poser'ım (Süresiz)</button>
-    <button onclick="startQuiz('medium')">Metalci Olcam Ben (5sn)</button>
-    <button onclick="startQuiz('hard')">Harbi Metalciyim (3sn)</button>
+    <button onclick="startQuiz('medium')">Metalci Ol'cam Ben (10sn)</button>
+    <button onclick="startQuiz('hard')">Harbi Metalciyim (5sn)</button>
   </div>
 
   <div id="quizArea">
@@ -164,164 +116,246 @@ button.wrong {
   <div id="result"></div>
 </div>
 
+<div id="leaderboard-container">
+  <h2>🤘 En Yüksek Skorlar 🤘</h2>
+  <div id="leaderboard-list">Yükleniyor...</div>
+</div>
+
+<!-- Firebase Kütüphaneleri -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
 <script>
-const pack = [
-    { img: 'metallica.jpg', answer: 'Metallica' }, { img: 'ironmaiden.jpg', answer: 'Iron Maiden' }, { img: 'slayer.jpg', answer: 'Slayer' }, { img: 'megadeth.jpg', answer: 'Megadeth' }, { img: 'judaspriest.jpg', answer: 'Judas Priest' }, { img: 'blacksabbath.jpg', answer: 'Black Sabbath' }, { img: 'pantera.jpg', answer: 'Pantera' }, { img: 'motorhead.jpg', answer: 'Motörhead' }, { img: 'acdc.jpg', answer: 'AC/DC' }, { img: 'deeppurple.jpg', answer: 'Deep Purple' }, { img: 'anthrax.jpg', answer: 'Anthrax' }, { img: 'sepultura.jpg', answer: 'Sepultura' }, { img: 'dreamtheater.jpg', answer: 'Dream Theater' }, { img: 'opeth.jpg', answer: 'Opeth' }, { img: 'gojira.jpg', answer: 'Gojira' }, { img: 'systemofadown.jpg', answer: 'System of a Down' }, { img: 'nightwish.jpg', answer: 'Nightwish' }, { img: 'rammstein.jpg', answer: 'Rammstein' }, { img: 'korn.jpg', answer: 'Korn' }, { img: 'slipknot.jpg', answer: 'Slipknot' }, { img: 'tool.jpg', answer: 'Tool' }, { img: 'mastodon.jpg', answer: 'Mastodon' }, { img: 'lambofgod.jpg', answer: 'Lamb of God' }, { img: 'cannibalcorpse.jpg', answer: 'Cannibal Corpse' }, { img: 'behemoth.jpg', answer: 'Behemoth' }, { img: 'amonamarth.jpg', answer: 'Amon Amarth' }, { img: 'childrenofbodom.jpg', answer: 'Children of Bodom' }, { img: 'sabaton.jpg', answer: 'Sabaton' }, { img: 'archenemy.jpg', answer: 'Arch Enemy' }, { img: 'blindguardian.jpg', answer: 'Blind Guardian' }
-];
+  // Senin web uygulamanın Firebase yapılandırması
+  // Bu bilgiler halka açık olabilir, endişelenme. Güvenlik kuralları veritabanını korur.
+  const firebaseConfig = {
+    apiKey: "AIzaSyDqN1NNByrfCE0cgLTWd9vatJvF7m9bi0s",
+    authDomain: "metal-quiz-oyunu.firebaseapp.com",
+    projectId: "metal-quiz-oyunu",
+    storageBucket: "metal-quiz-oyunu.appspot.com",
+    messagingSenderId: "932509067340",
+    appId: "1:932509067340:web:1de18ddba7d878b8462ce9"
+  };
 
-const QUIZ_LENGTH = 10;
-let quizQuestions = [], curIndex = 0, score = 0;
-let currentDifficulty = 'medium';
-let timePerQuestion = 10;
-let timeLeft = 10;
-let timerInterval;
+  // Firebase'i Başlat
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore(); // Firestore veritabanına erişim
 
-// Ses efektlerini en başta tanımla
-const correctSound = new Audio('https://www.soundjay.com/buttons/sounds/button-3.mp3');
-const wrongSound = new Audio('https://www.soundjay.com/buttons/sounds/button-10.mp3');
 
-function shuffleArray(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a }
-
-function startQuiz(difficulty) {
-  currentDifficulty = difficulty;
-  switch (difficulty) {
-    case 'easy': timePerQuestion = Infinity; break;
-    case 'medium': timePerQuestion = 5; break;
-    case 'hard': timePerQuestion = 3; break;
-  }
-
-  document.getElementById('difficultySelection').style.display = 'none';
-  const quizArea = document.getElementById('quizArea');
-  quizArea.style.display = 'block';
-  quizArea.classList.add('fade-in');
+  // --- OYUN KODLARI BAŞLIYOR ---
   
-  score = 0;
-  curIndex = 0;
-  const indices = pack.map((_, i) => i);
-  shuffleArray(indices);
-  quizQuestions = indices.slice(0, QUIZ_LENGTH);
-  showQuestion();
-}
+  const pack = [
+    { type: 'image', content: 'metallica.jpg', answer: 'Metallica' },
+    { type: 'image', content: 'slayer.jpg', answer: 'Slayer' },
+    { type: 'image', content: 'slipknot.jpg', answer: 'Slipknot' },
+    { type: 'image', content: 'rammstein.jpg', answer: 'Rammstein' },
+    { type: 'image', content: 'ironmaiden.jpg', answer: 'Iron Maiden' },
+    { type: 'image', content: 'megadeth.jpg', answer: 'Megadeth' },
+    { type: 'image', content: 'judaspriest.jpg', answer: 'Judas Priest' },
+    { type: 'image', content: 'motorhead.jpg', answer: 'Motörhead' },
+    { type: 'image', content: 'blacksabbath.jpg', answer: 'Black Sabbath' },
+    { type: 'image', content: 'pantera.jpg', answer: 'Pantera' },
+    { type: 'image', content: 'sepultura.jpg', answer: 'Sepultura' }
+  ];
 
-function startTimer() {
-  const timerDiv = document.getElementById('timer');
-  if (timePerQuestion === Infinity) {
-    timerDiv.style.display = 'none';
-    return;
+  const QUIZ_LENGTH = 10;
+  let quizQuestions = [], curIndex = 0, score = 0;
+  let currentDifficulty = 'medium';
+  let timePerQuestion = 10, timerInterval;
+
+  function shuffleArray(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a }
+
+  function startQuiz(difficulty) {
+    currentDifficulty = difficulty;
+    switch (difficulty) {
+      case 'easy': timePerQuestion = Infinity; break;
+      case 'medium': timePerQuestion = 10; break;
+      case 'hard': timePerQuestion = 5; break;
+    }
+    
+    document.getElementById('difficultySelection').style.display = 'none';
+    document.getElementById('result').style.display = 'none'; // Sonuçları gizle
+    const quizArea = document.getElementById('quizArea');
+    quizArea.style.display = 'block';
+    quizArea.classList.add('fade-in');
+    
+    score = 0;
+    curIndex = 0;
+    const indices = pack.map((_, i) => i);
+    shuffleArray(indices);
+    quizQuestions = indices.slice(0, Math.min(QUIZ_LENGTH, pack.length));
+    
+    preloadContent();
+    showQuestion();
   }
-  timerDiv.style.display = 'block';
-  timeLeft = timePerQuestion;
-  timerDiv.textContent = timeLeft;
-  timerInterval = setInterval(() => {
-    timeLeft--;
+
+  function showQuestion() {
+    const quizArea = document.getElementById('quizArea');
+    quizArea.classList.remove('fade-in');
+    void quizArea.offsetWidth;
+    quizArea.classList.add('fade-in');
+
+    clearInterval(timerInterval);
+    startTimer();
+
+    const qIdx = quizQuestions[curIndex];
+    const question = pack[qIdx];
+    
+    const groupImg = document.getElementById('groupImg');
+    groupImg.src = question.content;
+    
+    document.getElementById('questionNum').innerText = `Soru ${curIndex + 1} / ${quizQuestions.length}`;
+    document.getElementById('progressBar').style.width = ((curIndex) / quizQuestions.length * 100) + '%';
+
+    let options = [question.answer];
+    const otherAnswers = pack.map(p => p.answer).filter(a => a !== question.answer);
+    shuffleArray(otherAnswers);
+    options = options.concat(otherAnswers.slice(0, 3));
+    shuffleArray(options);
+
+    const optionsDiv = document.getElementById('options');
+    optionsDiv.innerHTML = '';
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.innerText = opt;
+      btn.onclick = () => checkAnswer(opt);
+      optionsDiv.appendChild(btn);
+    });
+  }
+  
+  function checkAnswer(selected) {
+    clearInterval(timerInterval);
+    const correct = pack[quizQuestions[curIndex]].answer;
+    const buttons = document.querySelectorAll('#options button');
+    
+    if (selected === correct) score++;
+    
+    buttons.forEach(btn => {
+      btn.disabled = true;
+      if (btn.innerText === correct) btn.classList.add('correct');
+      else if (btn.innerText === selected) btn.classList.add('wrong', 'shake');
+    });
+
+    setTimeout(() => {
+      curIndex++;
+      if (curIndex < quizQuestions.length) showQuestion();
+      else showResult();
+    }, 1500);
+  }
+
+  function showResult() {
+    document.getElementById('progressBar').style.width = '100%';
+    document.getElementById('quizArea').style.display = 'none';
+    const resDiv = document.getElementById('result');
+    resDiv.style.display = 'block';
+    resDiv.classList.add('fade-in');
+
+    const percent = Math.round((score / quizQuestions.length) * 100);
+    let rank = '';
+    if (percent <= 20) rank = "Pop Dinleyicisi miyiz? 🎸";
+    else if (percent <= 50) rank = "Umut Vadeden Rocker";
+    else if (percent <= 80) rank = "Gerçek Headbanger 🤘";
+    else if (percent <= 99) rank = "Metal Ansiklopedisi!";
+    else rank = "METAL TANRISI! Sahneye bekleniyorsun!";
+    
+    resDiv.innerHTML = `<h2>Sonuçlar</h2>
+      <p>Doğru: ${score} ✅ &nbsp;&nbsp; Yanlış: ${quizQuestions.length - score} ❌</p>
+      <p>Başarı: ${percent}%</p>
+      <p>Rütben: <span class="highlight">${rank}</span></p>
+      <button onclick="saveScore()">Skoru Kaydet</button>
+      <button onclick="restartQuiz()">Yeniden Oyna</button>`;
+  }
+  
+  function saveScore() {
+    const playerName = prompt("Liderlik tablosu için adını gir:", "Metalhead");
+    if (playerName && playerName.trim() !== "") {
+      const scoreButton = document.querySelector('#result button');
+      scoreButton.disabled = true;
+      scoreButton.innerText = "Kaydediliyor...";
+      
+      db.collection("leaderboard").add({
+        name: playerName.trim(),
+        score: score,
+        difficulty: currentDifficulty,
+        timestamp: new Date()
+      }).then(() => {
+        console.log("Skor başarıyla kaydedildi!");
+        displayLeaderboard(); // Tabloyu anında güncelle
+        scoreButton.innerText = "Kaydedildi ✅";
+      }).catch((error) => {
+        console.error("Hata: ", error);
+        alert("Skor kaydedilirken bir hata oluştu.");
+        scoreButton.disabled = false;
+        scoreButton.innerText = "Skoru Kaydet";
+      });
+    }
+  }
+
+  function restartQuiz() {
+    document.getElementById('result').style.display = 'none';
+    document.getElementById('difficultySelection').style.display = 'block';
+    document.getElementById('progressBar').style.width = '0%';
+  }
+
+  function preloadContent() {
+    quizQuestions.forEach(qIdx => {
+      const item = pack[qIdx];
+      const img = new Image();
+      img.src = item.content;
+    });
+  }
+  
+  function startTimer() {
+    const timerDiv = document.getElementById('timer');
+    if (timePerQuestion === Infinity) {
+      timerDiv.style.display = 'none';
+      return;
+    }
+    let timeLeft = timePerQuestion;
+    timerDiv.style.display = 'block';
     timerDiv.textContent = timeLeft;
-    if (timeLeft < 4) timerDiv.style.color = 'var(--danger-color)';
-    if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      checkAnswer(null); // Süre doldu
-    }
-  }, 1000);
-}
-
-function showQuestion() {
-  const quizArea = document.getElementById('quizArea');
-  quizArea.classList.remove('fade-in');
-  void quizArea.offsetWidth;
-  quizArea.classList.add('fade-in');
-
-  document.getElementById('timer').style.color = 'var(--warning-color)';
-  clearInterval(timerInterval);
-  startTimer();
-
-  const qIdx = quizQuestions[curIndex];
-  const question = pack[qIdx];
-  document.getElementById('questionNum').innerText = `Soru ${curIndex + 1} / ${QUIZ_LENGTH}`;
-  document.getElementById('groupImg').src = question.img;
-  document.getElementById('progressBar').style.width = ((curIndex) / QUIZ_LENGTH * 100) + '%';
-
-  let options = [question.answer];
-  const otherAnswers = pack.map(p => p.answer).filter(a => a !== question.answer);
-  shuffleArray(otherAnswers);
-  options = options.concat(otherAnswers.slice(0, 3));
-  shuffleArray(options);
-
-  const optionsDiv = document.getElementById('options');
-  optionsDiv.innerHTML = '';
-  options.forEach(opt => {
-    const btn = document.createElement('button');
-    btn.innerText = opt;
-    btn.onclick = () => checkAnswer(opt);
-    optionsDiv.appendChild(btn);
-  });
-}
-
-function checkAnswer(selected) {
-  clearInterval(timerInterval);
-  const correct = pack[quizQuestions[curIndex]].answer;
-  const buttons = document.querySelectorAll('#options button');
-  
-  if (selected === correct) {
-    score++;
-    correctSound.play();
-  } else if (selected !== null) {
-    wrongSound.play();
-  }
-  
-  buttons.forEach(btn => {
-    btn.disabled = true;
-    if (btn.innerText === correct) {
-      btn.classList.add('correct');
-    } else if (btn.innerText === selected) {
-      btn.classList.add('wrong', 'shake');
-    }
-  });
-
-  setTimeout(() => {
-    curIndex++;
-    if (curIndex < QUIZ_LENGTH) {
-      showQuestion();
-    } else {
-      showResult();
-    }
-  }, 1500);
-}
-
-function showResult() {
-  document.getElementById('progressBar').style.width = '100%';
-  document.getElementById('quizArea').style.display = 'none';
-  const resDiv = document.getElementById('result');
-  resDiv.style.display = 'block';
-  resDiv.classList.add('fade-in');
-
-  const highScoreKey = `metalQuizHighScore_${currentDifficulty}`;
-  let highScore = localStorage.getItem(highScoreKey) || 0;
-  let highScoreMessage = '';
-  if (score > highScore) {
-    localStorage.setItem(highScoreKey, score);
-    highScore = score;
-    highScoreMessage = `<p class="highlight">🔥 YENİ YÜKSEK SKOR! 🔥</p>`;
-  } else {
-    highScoreMessage = `<p>Bu zorluktaki en yüksek skorun: ${highScore} ✅</p>`;
+    timerDiv.style.color = 'var(--warning-color)';
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      timerDiv.textContent = timeLeft;
+      if (timeLeft < 4) timerDiv.style.color = 'var(--danger-color)';
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        checkAnswer(null);
+      }
+    }, 1000);
   }
 
-  const wrong = QUIZ_LENGTH - score;
-  const percent = Math.round((score / QUIZ_LENGTH) * 100);
-  resDiv.innerHTML = `<h2>Sonuçlar</h2>
-    <p>Doğru: ${score} ✅</p>
-    <p>Yanlış: ${wrong} ❌</p>
-    <p>Başarı: ${percent}% 🤘</p>
-    ${highScoreMessage}
-    <br>
-    <button onclick="restartQuiz()">Yeniden Başla</button>`;
-}
+  // --- LEADERBOARD FONKSİYONU ---
+  function displayLeaderboard() {
+    const listDiv = document.getElementById('leaderboard-list');
+    listDiv.innerHTML = "Yükleniyor...";
+  
+    db.collection("leaderboard").orderBy("score", "desc").limit(10).get()
+      .then((querySnapshot) => {
+        listDiv.innerHTML = ""; // Listeyi temizle
+        if (querySnapshot.empty) {
+          listDiv.innerHTML = "<p>Henüz kimse oynamadı. İlk sen ol!</p>";
+          return;
+        }
+        let rank = 1;
+        querySnapshot.forEach((doc) => {
+          const data = doc.data();
+          const entry = document.createElement('p');
+          let difficultyText = data.difficulty.charAt(0).toUpperCase() + data.difficulty.slice(1);
+          entry.innerHTML = `${rank}. <strong>${data.name}</strong> - ${data.score} Puan <small>(${difficultyText})</small>`;
+          listDiv.appendChild(entry);
+          rank++;
+        });
+      })
+      .catch(err => {
+        console.error("Liderlik tablosu çekilirken hata: ", err);
+        listDiv.innerHTML = "<p>Skorlar yüklenemedi. Lütfen daha sonra tekrar deneyin.</p>";
+      });
+  }
 
-function restartQuiz() {
-  document.getElementById('result').style.display = 'none';
-  const difficultyDiv = document.getElementById('difficultySelection');
-  difficultyDiv.style.display = 'block';
-  difficultyDiv.classList.add('fade-in');
-  document.getElementById('progressBar').style.width = '0%';
-}
+  // Sayfa ilk yüklendiğinde liderlik tablosunu göster
+  window.onload = displayLeaderboard;
 
 </script>
 </body>
